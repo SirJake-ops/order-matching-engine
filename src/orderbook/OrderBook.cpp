@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <ranges>
+#include <stdexcept>
 #include <vector>
 
 std::vector<orderbook::Trade> orderbook::OrderBook::addOrder(const Order &order) {

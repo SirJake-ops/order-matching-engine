@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "trading-exchange-engine",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "boost-asio",
+    "boost-beast"
+  ],
+  "builtin-baseline": "0170365f2ac2048e9ef5ab5faffa4064d803867d"
+}

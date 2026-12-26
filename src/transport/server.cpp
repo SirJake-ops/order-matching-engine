@@ -285,6 +285,11 @@ namespace server {
             response.prepare_payload();
             return response;
         }
+        if (request.method() == http::verb::post) {
+            //TODO: This is where we are gonna put the POST logic for the server
+            // - the mapping for the accept and reject should be here
+            // - May have to branch into other request types for the full order life-cycle
+        }
 
         response.result(http::status::method_not_allowed);
         response.body() = R"({"error":"method_not_allowed"})";

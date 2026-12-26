@@ -21,6 +21,8 @@ Proposed priorities:
 
 A UI, real-money trading, external brokerage integration, and distributed deployment are outside the current target. A small command-line client or workload driver can demonstrate the engine before a UI is considered.
 
+The target component architecture (order gateway with FIFO sequencer, matching engine, UDP market data publisher, and the market-participant side), with what is implemented and what is missing, is in [architecture.md](architecture.md).
+
 ## Current State
 
 - Price generation exists through `PriceGenerator` and `MarketSimulator`.

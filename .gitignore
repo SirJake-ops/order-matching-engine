@@ -1,4 +1,5 @@
 # IDE files
+.vs/
 .idea/
 ./.idea/inspectionProfiles/
 

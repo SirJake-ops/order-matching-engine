@@ -8,6 +8,7 @@
 - The event bus and order book components exist.
 - The transport layer is under active refactor for HTTP and WebSocket support.
 - Backlog items are tracked in [docs/exchange-engine-backlog.md](docs/exchange-engine-backlog.md).
+- The target low-latency architecture (matching engine, order gateway, UDP market data, market participants) and the status of each component are in [docs/architecture.md](docs/architecture.md). Most of the exchange networking and the whole participant side are not built yet.
 
 ## Project Layout
 
@@ -35,6 +36,23 @@ cmake --preset debug
 cmake --build --preset debug
 ctest --preset debug
 ```
+
+CMake does not download Boost. It finds an existing install with `find_package`. On Linux, install `libboost-dev` with your package manager; CI does the same.
+
+### Windows
+
+Pick one toolchain per build directory. MSVC and MinGW caches cannot share `build/debug`.
+
+- **MSYS2 UCRT64 (GCC), command line or CLion:** install Boost once, then use the presets above from a UCRT64-enabled shell:
+
+  ```bash
+  pacman -S --needed mingw-w64-ucrt-x86_64-boost
+  ```
+
+  `CMakeLists.txt` links Winsock (`ws2_32`, `mswsock`) on Windows, because MinGW does not link it automatically for Boost.Asio.
+- **Visual Studio (MSVC):** open the folder. Visual Studio's bundled vcpkg reads `vcpkg.json` and installs `boost-asio` and `boost-beast` while it configures. A command-line MSVC build needs `-DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake` to do the same.
+
+`scripts/smoke-test.py` expects SIGTERM shutdown. On Windows, Python's `terminate()` force-kills the process, so the final shutdown check reports exit code 1 even when every HTTP check passes.
 
 For concurrency-sensitive changes, run the ThreadSanitizer preset as well:
 

@@ -38,6 +38,11 @@ target_link_libraries(orderbook PUBLIC project_includes pricing)
 add_library(transport src/transport/MarketDataStore.cpp
         src/transport/server.cpp)
 target_link_libraries(transport PUBLIC project_includes pricing Boost::headers)
+if (WIN32)
+    # Boost.Asio needs Winsock. MSVC links it via #pragma comment; MinGW does not.
+    target_link_libraries(transport PUBLIC ws2_32 mswsock)
+    target_compile_definitions(transport PUBLIC _WIN32_WINNT=0x0A00)
+endif ()
 
 add_executable(market_data_service apps/market_data_service/main.cpp)
 target_include_directories(market_data_service PRIVATE ${PROJECT_INCLUDE_DIR})
